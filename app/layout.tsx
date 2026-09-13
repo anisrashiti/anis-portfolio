@@ -1,8 +1,18 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+const archivo = localFont({
+  src: '../public/fonts/archivo-black.ttf',
+  variable: '--font-display',
+  display: 'swap',
+});
 const manrope = localFont({
   src: [
+    {
+      path: '../public/fonts/manrope-bold.ttf',
+      weight: '700',
+      style: 'normal',
+    },
     {
       path: '../public/fonts/manrope-regular.woff2',
       weight: '400',
@@ -27,7 +37,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${manrope.variable} ${archivo.variable}`}>
       <body>{children}</body>
     </html>
   );

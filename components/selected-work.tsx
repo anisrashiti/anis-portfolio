@@ -1,103 +1,13 @@
-'use client';
+﻿'use client';
 
-import Image from 'next/image';
 import { Arrow } from '@/components/arrow';
 import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from '@/components/ui/dialog';
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from '@/components/ui/accordion';
 import { projects } from '@/data/portfolio';
-
-type Project = (typeof projects)[number];
-
-function ProjectImage({
-  project,
-  featured,
-}: {
-  project: Project;
-  featured: boolean;
-}) {
-  return (
-    <Dialog>
-      <DialogTrigger
-        className="project-image"
-        aria-label={`View ${project.name} image preview`}
-      >
-        <Image
-          src={project.image}
-          alt={project.alt}
-          fill
-          preload={featured}
-          sizes={
-            featured
-              ? '(max-width: 700px) 100vw, 92vw'
-              : '(max-width: 700px) 100vw, 60vw'
-          }
-        />
-        <span className="image-action">
-          <span>View preview</span>
-          <Arrow />
-        </span>
-      </DialogTrigger>
-      <DialogContent className="preview-dialog" showCloseButton={false}>
-        <div className="preview-dialog-heading">
-          <div>
-            <DialogTitle>{project.name}</DialogTitle>
-            <DialogDescription>
-              {project.category} / {project.discipline} / {project.year}
-            </DialogDescription>
-          </div>
-          <DialogClose
-            className="preview-close"
-            aria-label="Close project preview"
-          >
-            <span>Close</span>
-            <span aria-hidden="true">×</span>
-          </DialogClose>
-        </div>
-        <div className="preview-dialog-image">
-          <Image src={project.image} alt={project.alt} fill sizes="95vw" />
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function ProjectDetails({ project }: { project: Project }) {
-  return (
-    <div className="project-details">
-      <div className="project-name">
-        <span className="project-number metadata">/{project.number}</span>
-        <h3>{project.name}</h3>
-      </div>
-      <div className="project-information">
-        <span className="metadata">
-          {project.category} <span className="meta-divider">/</span>{' '}
-          {project.year}
-        </span>
-        <p>{project.discipline}</p>
-        {project.url ? (
-          <a
-            className="project-visit"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit site <Arrow />
-          </a>
-        ) : (
-          <span className="project-visit placeholder">
-            Case study coming soon
-          </span>
-        )}
-      </div>
-    </div>
-  );
-}
 
 export function SelectedWork() {
   return (
@@ -108,30 +18,74 @@ export function SelectedWork() {
     >
       <div className="work-heading">
         <div>
-          <span className="section-label metadata">
-            <span>02</span> / Selected work
-          </span>
+          <span className="section-label metadata">02 / Selected work</span>
           <h2 id="work-title">
-            Selected work<span className="heading-count">(02)</span>
+            Built with intent
+            <span className="heading-count">
+              ({String(projects.length).padStart(2, '0')})
+            </span>
           </h2>
         </div>
-        <p>
-          Considered design.
-          <br />
-          Carefully built.
-        </p>
+        <span className="metadata work-instruction">
+          Select a project to view details
+        </span>
       </div>
-      <div className="projects">
-        {projects.map((project, index) => (
-          <article
+      <Accordion className="projects" multiple={false}>
+        {projects.map((project) => (
+          <AccordionItem
             key={project.number}
-            className={`project project-${index === 0 ? 'featured' : 'offset'}`}
+            value={project.number}
+            className="project"
           >
-            <ProjectImage project={project} featured={index === 0} />
-            <ProjectDetails project={project} />
-          </article>
+            <AccordionTrigger className="project-trigger">
+              <span className="project-number metadata">{project.number}</span>
+              <span className="project-title-group">
+                <span className="project-name">
+                  {project.name === 'RUB Beton Produkte' ? (
+                    <>
+                      RUB Beton<span className="project-suffix">Produkte</span>
+                    </>
+                  ) : (
+                    project.name
+                  )}
+                </span>
+                <span className="project-category metadata">
+                  {project.category} / {project.discipline}
+                  <span className="project-mobile-year"> / {project.year}</span>
+                </span>
+              </span>
+              <span className="project-year metadata">{project.year}</span>
+              <span className="project-toggle" aria-hidden="true">
+                <span />
+                <span />
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="project-content">
+              <div className="project-expansion">
+                <p className="project-description">{project.description}</p>
+                <div className="project-role">
+                  <span className="metadata">Role</span>
+                  <p>{project.discipline}</p>
+                </div>
+                {project.url ? (
+                  <a
+                    className="project-visit"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit project <Arrow />
+                  </a>
+                ) : (
+                  <span className="project-unavailable metadata">
+                    Case study coming soon
+                  </span>
+                )}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
         ))}
-      </div>
+      </Accordion>
     </section>
   );
 }

@@ -1,9 +1,9 @@
-import { Arrow } from '@/components/arrow';
+﻿import { Arrow } from '@/components/arrow';
 import { BrandIntro } from '@/components/brand-intro';
 import { BrandMark } from '@/components/brand-mark';
 import { Navigation } from '@/components/navigation';
 import { SelectedWork } from '@/components/selected-work';
-import { portfolio } from '@/data/portfolio';
+import { portfolio, projects } from '@/data/portfolio';
 
 export default function Home() {
   return (
@@ -20,38 +20,40 @@ export default function Home() {
           aria-labelledby="hero-title"
         >
           <div className="hero-top metadata">
-            <span className="section-label">
-              <span>01</span> / Intro
-            </span>
-            <span className="availability">
-              <i className="status-dot" />
-              Available for selected projects
-            </span>
+            <span>01 / Intro</span>
+            <span className="hero-edition">Portfolio / 2026</span>
           </div>
-          <h1 id="hero-title">
-            <span className="hero-line">Thoughtful code.</span>
-            <span className="hero-line hero-line-offset">Distinctive</span>
-            <span className="hero-line hero-line-last">
-              experiences<span className="orange-period">.</span>
-            </span>
-          </h1>
+          <div className="hero-main">
+            <p className="hero-role metadata">Independent developer</p>
+            <h1 id="hero-title" className="hero-line">
+              Anis Rashiti<span className="name-period">.</span>
+            </h1>
+            <div className="hero-introduction">
+              <p className="hero-description">
+                Thoughtful websites.
+                <br />
+                Distinctive digital experiences.
+              </p>
+              <span className="hero-location metadata">
+                Based in
+                <br />
+                <span>Prishtina, Kosovo</span>
+              </span>
+            </div>
+          </div>
           <div className="hero-bottom">
             <a className="work-link" href="#work">
-              <span className="scroll-arrow">
-                <Arrow direction="down" />
-              </span>
+              <Arrow direction="down" />
               <span>
-                Explore selected work <span className="work-count">(02)</span>
+                Selected work{' '}
+                <span className="work-count">
+                  ({String(projects.length).padStart(2, '0')})
+                </span>
               </span>
             </a>
-            <p className="hero-description">
-              Independent developer bringing a design-minded approach to
-              websites and digital experiences.
-            </p>
-            <span className="hero-location metadata">
-              Based in
-              <br />
-              Prishtina, Kosovo
+            <span className="availability metadata">
+              <i className="status-dot" />
+              Available for selected projects
             </span>
           </div>
         </section>
@@ -61,9 +63,7 @@ export default function Home() {
           id="about"
           aria-labelledby="about-title"
         >
-          <div className="section-label metadata">
-            <span>03</span> / About
-          </div>
+          <div className="about-label metadata">03 / About</div>
           <div className="about-main">
             <h2 id="about-title">
               A developer’s mind.
@@ -76,20 +76,11 @@ export default function Home() {
                 experiences. I’m drawn to the space where development, design,
                 and emerging technology meet.
               </p>
-              <div className="capabilities">
-                <span className="metadata">What I do</span>
-                <ul aria-label="Capabilities">
-                  <li>
-                    <span>01</span>Web development
-                  </li>
-                  <li>
-                    <span>02</span>Interactive experiences
-                  </li>
-                  <li>
-                    <span>03</span>Digital product development
-                  </li>
-                </ul>
-              </div>
+              <ul className="capabilities" aria-label="Capabilities">
+                <li>Web development</li>
+                <li>Interactive experiences</li>
+                <li>Digital product development</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -99,22 +90,20 @@ export default function Home() {
           aria-labelledby="contact-title"
         >
           <div className="contact-top metadata">
-            <span className="section-label">
-              <span>04</span> / Contact
-            </span>
+            <span>04 / Contact</span>
             <span>Open to good ideas</span>
           </div>
-          <div className="contact-composition">
+          <a className="contact-composition" href={`mailto:${portfolio.email}`}>
             <h2 id="contact-title">
-              Have something
+              Let’s build
               <br />
-              worth building?
+              <span>something good.</span>
             </h2>
-            <a className="contact-link" href={`mailto:${portfolio.email}`}>
-              <span>Let’s talk</span>
+            <span className="contact-arrow">
               <Arrow />
-            </a>
-          </div>
+              <span className="metadata">Let’s talk</span>
+            </span>
+          </a>
           <div className="contact-bottom">
             <span className="metadata">A conversation is a good start.</span>
             <a className="contact-email" href={`mailto:${portfolio.email}`}>
@@ -133,9 +122,6 @@ export default function Home() {
           <BrandMark />
           <span>Anis Rashiti</span>
         </a>
-        <span className="footer-credit metadata">
-          Design sensibility. Developer precision.
-        </span>
         <span className="metadata">© 2026</span>
         <a className="back-top" href="#top">
           Back to top <Arrow direction="up" />
