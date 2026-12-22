@@ -145,6 +145,9 @@ h1 strong {
   position: relative;
   margin: 24px 24px 24px 0;
   overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none; /* Press and hold shows the clear photo. */
 }
 
 .portrait :is(img, canvas) {

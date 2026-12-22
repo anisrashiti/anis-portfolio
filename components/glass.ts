@@ -193,6 +193,7 @@ function run(frame: HTMLElement, photo: HTMLImageElement, signal: AbortSignal) {
     update();
   });
   const stop = () => {
+    onScreen = false;
     cancelAnimationFrame(request);
     clearTimeout(revealTimer);
     sizeObserver.disconnect();
@@ -207,14 +208,12 @@ function run(frame: HTMLElement, photo: HTMLImageElement, signal: AbortSignal) {
   reducedMotion.addEventListener('change', update, { signal });
   canvas.addEventListener('webglcontextlost', stop, { signal });
   // On touch screens this is a press and hold.
-  frame.addEventListener(
-    'pointerenter',
-    () => {
-      clearTimeout(revealTimer);
-      revealTimer = window.setTimeout(reveal, REVEAL_DELAY_MS, true);
-    },
-    { signal },
-  );
+  const rest = () => {
+    clearTimeout(revealTimer);
+    revealTimer = window.setTimeout(reveal, REVEAL_DELAY_MS, true);
+  };
+  frame.addEventListener('pointerenter', rest, { signal });
+  if (frame.matches(':hover')) rest(); // The cursor was here before the glass.
   frame.addEventListener(
     'pointerleave',
     () => {
