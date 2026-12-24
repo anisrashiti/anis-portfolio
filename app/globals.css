@@ -159,6 +159,117 @@ h1 strong {
   object-position: 50% 30%;
 }
 
+/* Opening, on the first page of a visit */
+[data-opening] .portrait img {
+  opacity: 0;
+}
+
+[data-opening] :is(.mark, h1, .intro p, .connect) {
+  animation: rise 0.8s var(--ease) both;
+}
+
+[data-opening] h1 {
+  animation-delay: 0.55s;
+}
+
+[data-opening] .intro p {
+  animation-delay: 0.63s;
+}
+
+[data-opening] .connect {
+  animation-delay: 0.71s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* Work */
+.work {
+  padding: 128px var(--gutter) 0;
+}
+
+.work h2 {
+  margin-bottom: 56px;
+  font-size: clamp(30px, 2.95vw, 56px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+
+/* Two staggered columns that each keep their own rhythm. */
+.work ul {
+  display: flow-root;
+}
+
+.work li {
+  width: calc(50% - 20px);
+  margin-bottom: 56px;
+}
+
+.work li:nth-child(odd) {
+  float: left;
+  clear: left;
+}
+
+.work li:nth-child(even) {
+  float: right;
+  clear: right;
+}
+
+.work li:nth-child(2) {
+  margin-top: 80px;
+}
+
+.work a {
+  display: block;
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work h3 {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+.work a:hover h3 {
+  color: var(--orange);
+}
+
+.work p {
+  max-width: 34em;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.placeholder {
+  display: grid;
+  background: #1c1c1c;
+  color: var(--muted);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.work li:nth-child(4n + 2) .placeholder {
+  aspect-ratio: 4 / 5;
+}
+
+.work li:nth-child(4n) .placeholder {
+  aspect-ratio: 3 / 2;
+}
+
 /* About */
 .about {
   display: grid;
@@ -275,6 +386,20 @@ footer {
   .connect {
     order: 3;
     margin-top: 12px;
+  }
+
+  .work {
+    padding-top: 80px;
+  }
+
+  .work h2 {
+    margin-bottom: 32px;
+  }
+
+  .work li:nth-child(n) {
+    float: none;
+    width: 100%;
+    margin: 0 0 40px;
   }
 
   .about {

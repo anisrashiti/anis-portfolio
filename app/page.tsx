@@ -1,4 +1,5 @@
 import { GlassPortrait } from '@/components/glass-portrait';
+import { Work } from '@/components/work';
 import { capabilities, email, links } from '@/data/portfolio';
 
 export default function Home() {
@@ -35,6 +36,8 @@ export default function Home() {
           </div>
           <GlassPortrait />
         </section>
+
+        <Work />
 
         <section className="about" aria-labelledby="about-title">
           <h2 id="about-title">
